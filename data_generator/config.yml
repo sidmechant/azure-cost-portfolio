@@ -1,0 +1,61 @@
+seed: 42
+days: 180
+
+subscriptions:
+  - name: SUB-PROD
+    weight: 0.65
+  - name: SUB-NONPROD
+    weight: 0.25
+  - name: SUB-SANDBOX
+    weight: 0.10
+
+regions:
+  - name: westeurope
+    weight: 0.60
+  - name: northeurope
+    weight: 0.25
+  - name: francecentral
+    weight: 0.15
+
+resources_per_subscription: 120
+
+services:
+  - name: Virtual Machines
+    weight: 0.35
+  - name: Azure SQL Database
+    weight: 0.20
+  - name: Storage
+    weight: 0.15
+  - name: App Service
+    weight: 0.10
+  - name: Network
+    weight: 0.10
+  - name: Other
+    weight: 0.10
+
+tags:
+  env:
+    values: [PROD, DEV, TEST]
+    weights: [0.60, 0.25, 0.15]
+  costcenter:
+    values: [CC100, CC200, CC300, CC400]
+    weights: [0.45, 0.25, 0.20, 0.10]
+  app:
+    values: [CRM, Billing, Web, DataPlatform, Identity]
+    weights: [0.20, 0.25, 0.25, 0.20, 0.10]
+
+tag_missing_rate:
+  CostCenter: 0.05
+
+pricing:
+  currency: EUR
+  reserved_share_prod: 0.30
+  savingsplan_share_prod: 0.10
+  reserved_discount_range: [0.35, 0.55]
+  savings_discount_range: [0.10, 0.25]
+  nonprod_savings_share: 0.05
+
+anomalies:
+  rate: 0.01
+  spike_multiplier_range: [2.0, 6.0]
+  drop_multiplier_range: [0.10, 0.40]
